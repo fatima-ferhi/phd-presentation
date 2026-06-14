@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تجربة النص التفاعلي الرقمي في الجزائر — فطيمة فرحي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:#ffffff;color:#0d1117;line-height:1.7;font-size:16px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb;padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;gap:1rem}
+.nav-logo{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;color:#0d1117;white-space:nowrap;flex:none}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{background:none;border:none;font-family:'Tajawal',sans-serif;font-size:13px;color:#6b7280;cursor:pointer;padding:6px 12px;border-radius:6px;white-space:nowrap;transition:all .15s}
+.nav-btn:hover{background:#f0f2f5;color:#0d1117}
+.nav-btn.active{background:#cffafe;color:#164e63;font-weight:500}
+
+.hero{background:linear-gradient(160deg,#0c1a2e 0%,#0f2a45 60%,#0c1d35 100%);color:#fff;padding:5rem 2rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(8,145,178,0.12) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(124,58,237,0.1) 0%,transparent 50%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(8,145,178,0.15);border:1px solid rgba(8,145,178,0.35);border-radius:20px;padding:5px 16px;font-size:12px;color:#67e8f9;margin-bottom:1.75rem;letter-spacing:.5px}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:#67e8f9;animation:pulse 2s infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Cairo',sans-serif;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:700;line-height:1.3;margin-bottom:.75rem;max-width:750px;margin-left:auto;margin-right:auto}
+.hero h1 span{color:#67e8f9}
+.hero-sub{font-size:1.15rem;color:#94a3b8;margin-bottom:2.75rem}
+.hero-meta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;max-width:800px;margin:0 auto}
+.hero-tag{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:9px 18px;font-size:13px;color:#cbd5e1;text-align:right}
+.hero-tag strong{color:#94a3b8;display:block;font-size:11px;margin-bottom:2px;font-weight:400;letter-spacing:.3px}
+
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+
+.toc-section{padding:3rem 2rem;background:#f8f9fb;border-bottom:1px solid #e5e7eb}
+.toc-inner{max-width:1100px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#6b7280;margin-bottom:1rem}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.toc-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1rem 1.1rem;cursor:pointer;transition:all .2s;text-decoration:none;display:block;color:inherit}
+.toc-card:hover{border-color:#0891b2;box-shadow:0 0 0 3px rgba(8,145,178,0.07);transform:translateY(-2px)}
+.toc-num{font-size:11px;font-weight:600;color:#0891b2;margin-bottom:5px;letter-spacing:.5px}
+.toc-title{font-size:14px;font-weight:500;color:#0d1117;line-height:1.4}
+.toc-sub{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.4}
+
+.slide-section{padding:4.5rem 2rem;border-bottom:1px solid #e5e7eb}
+.slide-section:nth-child(odd){background:#ffffff}
+.slide-section:nth-child(even){background:#f8f9fb}
+
+.sec-header{margin-bottom:2.5rem}
+.sec-chapter{font-size:12px;font-weight:500;color:#0891b2;letter-spacing:.5px;margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.sec-chapter::before{content:'';flex:none;width:24px;height:2px;background:#0891b2;display:inline-block}
+.sec-title{font-family:'Cairo',sans-serif;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:700;color:#0d1117;line-height:1.3}
+.sec-title span{color:#0891b2}
+
+.divider-slide{background:linear-gradient(135deg,#0c1a2e 0%,#0f2740 100%);border-radius:14px;padding:3rem 2.5rem;margin-bottom:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.div-num{font-family:'Cairo',sans-serif;font-size:5.5rem;font-weight:700;color:rgba(255,255,255,0.05);line-height:1;flex:none;user-select:none}
+.div-content{flex:1;text-align:right}
+.div-chapter{font-size:12px;color:#67e8f9;letter-spacing:.8px;margin-bottom:.6rem;font-weight:400}
+.div-title{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:700;color:#fff;line-height:1.25}
+.div-sub{font-size:1rem;color:#94a3b8;margin-top:.5rem}
+.div-icon{font-size:3.5rem;color:rgba(103,232,249,0.2);flex:none}
+
+.prose-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.5rem;margin-bottom:1rem;display:flex;gap:1rem;align-items:flex-start}
+.prose-card.cyan{border-right:3px solid #0891b2;background:rgba(8,145,178,0.02)}
+.prose-card.purple{border-right:3px solid #7c3aed;background:rgba(124,58,237,0.02)}
+.prose-card.gold{border-right:3px solid #d97706;background:rgba(217,119,6,0.02)}
+.prose-num{font-family:'Cairo',sans-serif;font-size:1.3rem;font-weight:700;flex:none;min-width:28px;margin-top:2px}
+.prose-num.c{color:#0891b2}
+.prose-num.p{color:#7c3aed}
+.prose-num.g{color:#d97706}
+.prose-text{font-size:15px;color:#374151;line-height:1.8}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+
+.feat-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.35rem;transition:all .2s}
+.feat-card:hover{border-color:#0891b2;box-shadow:0 4px 16px rgba(8,145,178,0.07);transform:translateY(-2px)}
+.feat-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:.85rem;font-size:19px}
+.feat-icon.c{background:#cffafe;color:#164e63}
+.feat-icon.p{background:#ede9fe;color:#3b0764}
+.feat-icon.g{background:#fef3c7;color:#78350f}
+.feat-title{font-size:14px;font-weight:600;color:#0d1117;margin-bottom:.45rem;line-height:1.4}
+.feat-desc{font-size:13px;color:#6b7280;line-height:1.65}
+
+.exp-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.35rem 1.6rem;margin-bottom:.85rem;transition:all .2s}
+.exp-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.05)}
+.exp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.85rem}
+.exp-num-badge{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;white-space:nowrap;flex:none}
+.exp-num-badge.c{background:#cffafe;color:#164e63}
+.exp-num-badge.p{background:#ede9fe;color:#3b0764}
+.exp-num-badge.g{background:#fef3c7;color:#78350f}
+.exp-title{font-size:15px;font-weight:600;color:#0d1117;line-height:1.4}
+.exp-body{font-size:13.5px;color:#6b7280;line-height:1.75;border-top:1px solid #e5e7eb;padding-top:.85rem}
+
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.75rem}
+.ref-card{background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:1rem 1.2rem;display:flex;gap:.85rem;align-items:flex-start;transition:all .2s}
+.ref-card:hover{border-color:#d1d5db;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.ref-n{font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:700;color:#0891b2;flex:none;min-width:28px}
+.ref-title{font-size:13.5px;font-weight:500;color:#0d1117;line-height:1.45}
+.ref-author{font-size:12px;color:#6b7280;margin-top:4px;font-style:italic}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.col-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.35rem;height:100%}
+.col-card-title{font-size:13px;font-weight:600;color:#0891b2;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid #e5e7eb}
+.col-card-title.p{color:#7c3aed}
+.col-item{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid #f0f2f5}
+.col-item:last-child{border-bottom:none}
+.col-dot{width:6px;height:6px;border-radius:50%;background:#0891b2;flex:none;margin-top:.6rem}
+.col-dot.p{background:#7c3aed}
+.col-item-text{font-size:13px;color:#374151;line-height:1.55}
+.col-item-bold{font-weight:500;font-size:13.5px;color:#0d1117}
+
+.q-main{background:rgba(8,145,178,0.04);border:1px solid rgba(8,145,178,0.2);border-radius:10px;padding:1.35rem 1.6rem;margin-bottom:1rem}
+.q-label{font-size:11px;font-weight:500;color:#0891b2;letter-spacing:.8px;margin-bottom:.6rem;text-transform:uppercase}
+.q-text{font-size:15px;color:#0d1117;line-height:1.75}
+.q-sub-item{display:flex;gap:1rem;align-items:flex-start;padding:.8rem 1rem;border-radius:8px;border:1px solid #e5e7eb;margin-bottom:.5rem;background:#fff;transition:all .15s}
+.q-sub-item:hover{border-color:#d1d5db;background:#f8f9fb}
+.q-n{font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:700;color:#7c3aed;flex:none;min-width:22px}
+.q-stext{font-size:13.5px;color:#374151;line-height:1.65}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-top:1rem}
+.method-chip{background:#f8f9fb;border:1px solid #e5e7eb;border-radius:8px;padding:.7rem .9rem;font-size:12.5px;color:#374151;text-align:center;line-height:1.45}
+.method-chip strong{display:block;color:#0d1117;margin-bottom:2px;font-size:13px}
+
+.conclusion-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.35rem 1.6rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:.75rem;transition:all .2s}
+.conclusion-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.05);border-color:#d1d5db}
+.c-circle{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.c-circle.c{background:#cffafe;color:#164e63}
+.c-circle.p{background:#ede9fe;color:#3b0764}
+.c-circle.g{background:#fef3c7;color:#78350f}
+
+.rec-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:1.35rem;display:flex;gap:.9rem;align-items:flex-start;transition:all .2s}
+.rec-card:hover{border-color:#d1d5db;box-shadow:0 4px 12px rgba(0,0,0,0.04)}
+.rec-icon-wrap{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;font-size:19px}
+.rec-icon-wrap.c{background:#cffafe;color:#164e63}
+.rec-icon-wrap.p{background:#ede9fe;color:#3b0764}
+.rec-icon-wrap.g{background:#fef3c7;color:#78350f}
+.rec-title{font-size:14px;font-weight:600;color:#0d1117;margin-bottom:.35rem}
+.rec-desc{font-size:13px;color:#6b7280;line-height:1.65}
+
+footer{background:#0c1a2e;color:#94a3b8;padding:3.5rem 2rem;text-align:center}
+.footer-inner{max-width:700px;margin:0 auto}
+.footer-title{font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;color:#e2e8f0;margin-bottom:.5rem}
+.footer-meta{font-size:13px;color:#64748b;line-height:1.9;margin-top:.75rem}
+.footer-line{width:48px;height:2px;background:#0891b2;margin:1.5rem auto}
+
+@media(max-width:700px){
+  .two-col{grid-template-columns:1fr}
+  .divider-slide{flex-direction:column;padding:2rem 1.5rem}
+  .div-icon{display:none}
+  .div-num{font-size:4rem}
+  .hero{padding:3.5rem 1.25rem 3rem}
+  .slide-section{padding:3rem 1.25rem}
+  .container{padding:0 1.25rem}
+  nav{padding:0 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">النص التفاعلي الرقمي في الجزائر</div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="goTo('intro',this)">المقدمة</button>
+      <button class="nav-btn" onclick="goTo('ch1',this)">الشعرية</button>
+      <button class="nav-btn" onclick="goTo('ch2',this)">السرد</button>
+      <button class="nav-btn" onclick="goTo('ch3',this)">النقد</button>
+      <button class="nav-btn" onclick="goTo('conclusion',this)">الخاتمة</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="hero-dot"></span> أطروحة دكتوراه علوم &nbsp;·&nbsp; 2025–2026</div>
+  <h1>تجربة النص التفاعلي الرقمي<br><span>في الجزائر</span></h1>
+  <div class="hero-sub">تغيّر أشكال الإبداع والقراءة</div>
+  <div class="hero-meta">
+    <div class="hero-tag"><strong>إعداد</strong>فطيمة فرحي</div>
+    <div class="hero-tag"><strong>إشراف</strong>أ. علي دغمان</div>
+    <div class="hero-tag"><strong>الجامعة</strong>جامعة الوادي · كلية الآداب واللغات</div>
+    <div class="hero-tag"><strong>التخصص</strong>أدب جزائري حديث</div>
+  </div>
+</section>
+
+<section class="toc-section">
+  <div class="toc-inner">
+    <div class="sec-label">فهرس المحتويات</div>
+    <div class="toc-grid">
+      <a class="toc-card" href="#intro"><div class="toc-num">01</div><div class="toc-title">مقدمة في أفق التحول الرقمي</div><div class="toc-sub">التحول من النص الورقي إلى الرقمي التفاعلي</div></a>
+      <a class="toc-card" href="#ch1"><div class="toc-num">02</div><div class="toc-title">الشعرية الرقمية بين الواقع والمأمول</div><div class="toc-sub">دراسة النصوص الشعرية وأنماطها الرقمية</div></a>
+      <a class="toc-card" href="#ch2"><div class="toc-num">03</div><div class="toc-title">السرد الرقمي بين المنجز والتطلع</div><div class="toc-sub">واقع السرد في البيئة الرقمية الجزائرية</div></a>
+      <a class="toc-card" href="#ch3"><div class="toc-num">04</div><div class="toc-title">تحولات الممارسة النقدية</div><div class="toc-sub">انتقال الخطاب النقدي إلى فضاءات التفاعل</div></a>
+      <a class="toc-card" href="#conclusion"><div class="toc-num">05</div><div class="toc-title">الخاتمة والتوصيات</div><div class="toc-sub">الخلاصات وآفاق المشهد الأدبي الرقمي</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="slide-section" id="intro">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-chapter">المدخل النظري</div>
+      <div class="sec-title">في أفق <span>التحول الرقمي</span></div>
+    </div>
+
+    <div class="prose-card cyan">
+      <div class="prose-num c">١</div>
+      <div class="prose-text">يعتبر الحدث الرقمي ركيزةً أساسية في التحول الثقافي العالمي، فقد أعاد تشكيل مفاهيم الإبداع والتواصل والتعبير الإنساني من خلال ممارسات تكنولوجية مبتكرة تواكب روح العصر. ولم تعد التجربة الرقمية مجرد نزعة حداثية مؤقتة، بل غدت مشروعاً معرفياً وثقافياً يفتح أمام الأدب آفاقاً جديدة.</div>
+    </div>
+    <div class="prose-card purple">
+      <div class="prose-num p">٢</div>
+      <div class="prose-text">يبرز النص التفاعلي الرقمي كأحد أهم مظاهر التجديد في الكتابة الإبداعية، إذ لم يعد النص الأدبي مجرد بناء لغوي مغلق، بل غدا فضاءً تواصلياً مفتوحاً تتقاطع فيه اللغة مع الصورة، والصوت مع الحركة، والتقنية مع الخيال.</div>
+    </div>
+    <div class="prose-card gold">
+      <div class="prose-num g">٣</div>
+      <div class="prose-text">امتد هذا البناء التجريبي إلى المشهد الأدبي الجزائري الذي بدأ يتفاعل مع الوسائط الرقمية الحديثة، مما أدى إلى تغيّر جوهري في آليات الإبداع ذاتها التي أصبح يتشارك فيها الإنسان والتقنية.</div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="sec-chapter">أسباب اختيار الموضوع</div>
+      <div class="grid-3" style="margin-top:1rem">
+        <div class="feat-card"><div class="feat-icon c"><i class="ti ti-world"></i></div><div class="feat-title">التحول الرقمي الثقافي</div><div class="feat-desc">انعكاس التحول الرقمي في المشهد الثقافي على المشهد الأدبي وتوظيف الوسائط الرقمية</div></div>
+        <div class="feat-card"><div class="feat-icon p"><i class="ti ti-microscope"></i></div><div class="feat-title">حداثة التجربة وقلة الدراسات</div><div class="feat-desc">التجربة الجزائرية حديثة وقلة الدراسات تفتح المجال للتوثيق والتحليل</div></div>
+        <div class="feat-card"><div class="feat-icon c"><i class="ti ti-layers"></i></div><div class="feat-title">تعدد آليات تشكيل النص</div><div class="feat-desc">الكشف عن آليات تشكيل النص التفاعلي وتغيّر أنماط القراءة والتلقي</div></div>
+        <div class="feat-card"><div class="feat-icon g"><i class="ti ti-building-arch"></i></div><div class="feat-title">تأسيس مقاربة نقدية محلية</div><div class="feat-desc">المساهمة في تطوير الدرس الأدبي الجزائري ومواكبته للتحولات الرقمية</div></div>
+        <div class="feat-card"><div class="feat-icon p"><i class="ti ti-arrows-exchange"></i></div><div class="feat-title">الانفتاح على التجارب العالمية</div><div class="feat-desc">ربط الأدب الجزائري بالتحولات العالمية وإبراز انفتاحه على التجارب الجديدة</div></div>
+        <div class="feat-card"><div class="feat-icon c"><i class="ti ti-plant-2"></i></div><div class="feat-title">مجال خصب للبحث</div><div class="feat-desc">حداثة الموضوع وقلة التجارب تجعله مجالاً خصباً للبحث والتشجيع على الانخراط</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="sec-chapter">أسئلة البحث والمنهج المتبع</div>
+      <div style="margin-top:1rem">
+        <div class="q-main">
+          <div class="q-label">الإشكالية الرئيسية</div>
+          <div class="q-text">كيف ساهمت البيئة الرقمية في بناء وتشكيل النص الأدبي؟ وإلى أي مدى يمكن تحقيق طموح القارئ النموذجي (المتلقي الإيجابي)؟</div>
+        </div>
+        <div class="q-sub-item"><div class="q-n">١</div><div class="q-stext">إلى أي حدٍّ تمكّن النص التفاعلي الرقمي الجزائري من تجسيد روح الإبداع في سياق التحول التكنولوجي؟</div></div>
+        <div class="q-sub-item"><div class="q-n">٢</div><div class="q-stext">هل استطاع النص الأدبي الجزائري تجاوز النموذج الورقي التقليدي نحو تجربة رقمية تقوم على التشاركية والتفاعل؟</div></div>
+        <div class="q-sub-item"><div class="q-n">٣</div><div class="q-stext">ما مدى قدرة الخطاب النقدي الجزائري على التكيّف مع هذه التحولات؟</div></div>
+        <div style="margin-top:1.5rem">
+          <div class="q-label">المنهج المتبع</div>
+          <div class="method-grid">
+            <div class="method-chip"><strong>الوصفي</strong>رصد وتحليل النصوص والخصائص الفنية</div>
+            <div class="method-chip"><strong>السيميائي</strong>تفكيك أنظمة العلامات المستخدمة</div>
+            <div class="method-chip"><strong>التداولي التفاعلي</strong>دراسة تلقي القارئ ودوره في التشكيل</div>
+            <div class="method-chip"><strong>المقارن</strong>مقارنة التجربة الجزائرية بالعربية والغربية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="sec-chapter">أهم المراجع</div>
+      <div class="ref-grid" style="margin-top:1rem">
+        <div class="ref-card"><div class="ref-n">01</div><div><div class="ref-title">الأدب الرقمي: أسئلة ثقافية وتأملات مفاهيمية</div><div class="ref-author">زهور كرام</div></div></div>
+        <div class="ref-card"><div class="ref-n">02</div><div><div class="ref-title">عصر الوسيط: أبجدية الأيقونة</div><div class="ref-author">عادل نذير</div></div></div>
+        <div class="ref-card"><div class="ref-n">03</div><div><div class="ref-title">مدخل إلى الأدب التفاعلي</div><div class="ref-author">فاطمة البريكي</div></div></div>
+        <div class="ref-card"><div class="ref-n">04</div><div><div class="ref-title">الأدب والتقنية — مدخل إلى النقد التفاعلي</div><div class="ref-author">إبراهيم حمد ملحم</div></div></div>
+        <div class="ref-card"><div class="ref-n">05</div><div><div class="ref-title">مقدمة في النقد الثقافي التفاعلي</div><div class="ref-author">أمجد حميد التميمي</div></div></div>
+        <div class="ref-card"><div class="ref-n">06</div><div><div class="ref-title">شعرية النص التفاعلي</div><div class="ref-author">بيبة خمار</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CH1 ===== -->
+<section class="slide-section" id="ch1">
+  <div class="container">
+    <div class="divider-slide">
+      <div class="div-num">01</div>
+      <div class="div-content">
+        <div class="div-chapter">الفصل الأول</div>
+        <div class="div-title">الشعرية الرقمية</div>
+        <div class="div-sub">بين الواقع والمأمول</div>
+      </div>
+      <div class="div-icon"><i class="ti ti-feather"></i></div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">أنماط الشعر الرقمي</div>
+    <div class="grid-2" style="margin-bottom:2.5rem">
+      <div class="feat-card"><div class="feat-icon c"><i class="ti ti-click"></i></div><div class="feat-title">الشعر التفاعلي</div><div class="feat-desc">يتيح للمتلقي التدخل في مسار النص وتوجيه مساراته، مما يجعل القراءة جزءاً من عملية الإبداع نفسها. يتحول القارئ من متلقٍ سلبي إلى شريك فاعل في بناء الدلالة.</div></div>
+      <div class="feat-card"><div class="feat-icon p"><i class="ti ti-photo"></i></div><div class="feat-title">الشعر البصري</div><div class="feat-desc">يمزج الكلمة بالصورة والتصميم، حيث تتكامل العناصر البصرية مع النص الشعري لإنتاج تجربة حسية متكاملة تتجاوز حدود الكلمة المطبوعة.</div></div>
+      <div class="feat-card"><div class="feat-icon g"><i class="ti ti-microphone"></i></div><div class="feat-title">الشعر السمعي-البصري</div><div class="feat-desc">يُوظف المؤثرات الصوتية والموسيقية إلى جانب العناصر البصرية والنصية، مقدّماً تجربة شعرية متعددة الحواس تستثير المتلقي على أكثر من مستوى.</div></div>
+      <div class="feat-card"><div class="feat-icon c"><i class="ti ti-code"></i></div><div class="feat-title">الشعر المبرمج (Code Poetry)</div><div class="feat-desc">يُولّد النص الشعري من خلال الأكواد والخوارزميات البرمجية، حيث تصبح البرمجة أداةً إبداعية تنتج نصوصاً شعرية فريدة بتفاعل الإنسان والآلة.</div></div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">تجارب الشعر الرقمي الجزائرية</div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">تجربة حمزة قريرة | الحب يتكلم كل اللغات</div><div class="exp-num-badge c">تفاعلي</div></div>
+      <div class="exp-body">تُجسّد هذه التجربة نموذجاً رائداً للشعر التفاعلي في الجزائر، حيث توظف المدونات والروابط التشعبية والوسائط المتعددة (الصور والفيديوهات). تحوّل القصيدة إلى نص مفتوح متعدد المسارات يمنح القارئ حرية التنقل بين الروابط لاختيار تسلسل الأحداث، مما يكسر خطية النص الورقي ويجعل المتلقي شريكاً في تشكيل الدلالة.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">تجربة سعاد عون | قصيدة "من قال...؟؟؟"</div><div class="exp-num-badge p">متعدد الوسائط</div></div>
+      <div class="exp-body">تقدّم سعاد عون أنموذجاً للقصيدة الرقمية متعددة الوسائط التي تعتمد على التكامل بين النص المكتوب والمؤثرات الصوتية والمرئية عبر منصات مثل يوتيوب. تتميز التجربة بتحويل النص الشعري إلى "مشهد" تفاعلي متكامل تُعيد فيه الشاشة الرقمية تشكيل بنية القصيدة وإيقاعها.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">شعر الهايكو على مواقع التواصل | فيسبوك أنموذجاً</div><div class="exp-num-badge g">اجتماعي</div></div>
+      <div class="exp-body">يعكس هذا النموذج تكيّف الشعر المكثف مع طبيعة البيئة الرقمية السريعة؛ إذ تتوافق خصوصية الهايكو (قِصَره وتركيزه) مع سرعة التداول على منصات التواصل. تحوّل الهايكو إلى حدث تواصلي يومي يتيح تفاعلاً مجتمعياً فورياً عبر التعليقات والإعجابات.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CH2 ===== -->
+<section class="slide-section" id="ch2">
+  <div class="container">
+    <div class="divider-slide">
+      <div class="div-num">02</div>
+      <div class="div-content">
+        <div class="div-chapter">الفصل الثاني</div>
+        <div class="div-title">السرد الرقمي</div>
+        <div class="div-sub">بين المنجز والتطلع</div>
+      </div>
+      <div class="div-icon"><i class="ti ti-book-2"></i></div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">تجارب السرد الرقمي الجزائرية</div>
+    <div class="grid-2">
+      <div class="feat-card"><div class="feat-icon c"><i class="ti ti-link"></i></div><div class="feat-title">حمزة قريرة | الزنزانة رقم 06</div><div class="feat-desc">أنموذج مبكر للسرد التفاعلي في الجزائر، يوظّف الروابط التشعبية لخلق مسارات سردية متعددة تمنح القارئ حرية الاختيار في التنقل بين الفصول وتحديد مصير الشخصيات.</div></div>
+      <div class="feat-card"><div class="feat-icon p"><i class="ti ti-brand-facebook"></i></div><div class="feat-title">واسيني الأعرج | ليليات رمادة</div><div class="feat-desc">الرواية الفيسبوكية التفاعلية التي نُشرت حلقات على صفحة الكاتب في فيسبوك، أتاحت تفاعلاً حياً بين الكاتب والقراء عبر التعليقات، مما دمج ردود فعل المتلقي ضمن الفعل الكتابي.</div></div>
+      <div class="feat-card"><div class="feat-icon g"><i class="ti ti-device-tv"></i></div><div class="feat-title">المسرح الرقمي | جيل من الأنترنت</div><div class="feat-desc">عرض مسرحي افتراضي ينقل العرض من الخشبة المادية إلى الفضاء الافتراضي مستغلاً التقنيات الرقمية في تصميم الديكور وتوزيع الأداء، متجاوزاً قيود الزمان والمكان.</div></div>
+      <div class="feat-card"><div class="feat-icon c"><i class="ti ti-history"></i></div><div class="feat-title">القصة الرقمية | الأمير عبد القادر</div><div class="feat-desc">توظّف السرد التاريخي ضمن بيئة الوسائط المتعددة حيث يتداخل النص المكتوب مع الصور والوثائق والمؤثرات الصوتية، مُحيية التراث وشخصياته التاريخية.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CH3 ===== -->
+<section class="slide-section" id="ch3">
+  <div class="container">
+    <div class="divider-slide">
+      <div class="div-num">03</div>
+      <div class="div-content">
+        <div class="div-chapter">الفصل الثالث</div>
+        <div class="div-title">تحولات الممارسة النقدية</div>
+        <div class="div-sub">في البيئة الرقمية</div>
+      </div>
+      <div class="div-icon"><i class="ti ti-analyze"></i></div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">النقد الرقمي: الإطار المفاهيمي</div>
+    <div class="two-col" style="margin-bottom:2.5rem">
+      <div class="col-card">
+        <div class="col-card-title">خصائص النقد الرقمي</div>
+        <div class="col-item"><div class="col-dot"></div><div class="col-item-text">انتقال من النقد الثابت إلى النقد التفاعلي الديناميكي</div></div>
+        <div class="col-item"><div class="col-dot"></div><div class="col-item-text">تعدد الوسائط في التعبير النقدي (نص، صوت، فيديو)</div></div>
+        <div class="col-item"><div class="col-dot"></div><div class="col-item-text">المشاركة الجماعية والحوار المباشر مع المبدعين</div></div>
+        <div class="col-item"><div class="col-dot"></div><div class="col-item-text">سرعة النشر والانتشار وإمكانية التحديث المستمر</div></div>
+      </div>
+      <div class="col-card">
+        <div class="col-card-title p">رواد النقد الرقمي العربي</div>
+        <div class="col-item"><div class="col-dot p"></div><div><div class="col-item-bold">فاطمة البريكي</div><div class="col-item-text" style="font-size:12px">الأدب التفاعلي</div></div></div>
+        <div class="col-item"><div class="col-dot p"></div><div><div class="col-item-bold">أمجد حميد التميمي</div><div class="col-item-text" style="font-size:12px">النقد الثقافي التفاعلي</div></div></div>
+        <div class="col-item"><div class="col-dot p"></div><div><div class="col-item-bold">إبراهيم ملحم</div><div class="col-item-text" style="font-size:12px">الأدب والتقنية</div></div></div>
+        <div class="col-item"><div class="col-dot p"></div><div><div class="col-item-bold">عز الدين مناصرة</div><div class="col-item-text" style="font-size:12px">النقد الرقمي</div></div></div>
+        <div class="col-item"><div class="col-dot p"></div><div><div class="col-item-bold">جميل حمداوي</div><div class="col-item-text" style="font-size:12px">الدراسات الرقمية</div></div></div>
+      </div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">تجارب نقدية جزائرية</div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">01 · مجلة "أصوات الشمال" الإلكترونية</div><div class="exp-num-badge c">نقد رقمي</div></div>
+      <div class="exp-body">منصة إلكترونية رائدة في التنظير والتطبيق النقدي، تقدّم نموذجاً متميزاً للنقد الرقمي الجزائري من خلال دمج الأدوات الرقمية مع المقاربات النقدية التقليدية. تُعدّ المجلة فضاءً للحوار النقدي المتجدد يستقطب الباحثين والنقاد للمساهمة في بلورة خطاب نقدي رقمي معاصر.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">02 · التطبيقات الرقمية كفضاء للنقد</div><div class="exp-num-badge p">تطبيقات ذكية</div></div>
+      <div class="exp-body">تطبيق "قضايا لغوية" أنموذجاً للنقد الأدبي الرقمي عبر التطبيقات الذكية، حيث يوفر منصة تفاعلية للقراءة والنقد والحوار حول الإنتاج الأدبي الجزائري. يمثّل هذا النموذج خطوة نحو توسيع فضاءات النقد الأدبي لتشمل المنصات الرقمية المتنوعة.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-head"><div class="exp-title">03 · البرامج الحاسوبية كأداة نقدية</div><div class="exp-num-badge g">ذكاء اصطناعي</div></div>
+      <div class="exp-body">دراسة نعيمة عيوش وبرنامج رينج (Ring) للبحور الشعرية كنماذج لتوظيف البرمجيات في قراءة الخطاب الأدبي وتحليله. تفتح هذه التجارب آفاقاً جديدة لاستخدام الذكاء الاصطناعي والبرمجيات في العمل النقدي الأدبي.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCLUSION ===== -->
+<section class="slide-section" id="conclusion">
+  <div class="container">
+    <div class="divider-slide">
+      <div class="div-num">05</div>
+      <div class="div-content">
+        <div class="div-chapter">الخاتمة</div>
+        <div class="div-title">خلاصات وتوصيات</div>
+      </div>
+      <div class="div-icon"><i class="ti ti-flag-2"></i></div>
+    </div>
+
+    <div class="sec-chapter" style="margin-bottom:1rem">الخلاصات الرئيسية</div>
+    <div class="conclusion-card"><div class="c-circle c">١</div><div class="prose-text">التحول الرقمي ليس مجرد انتقال تقني للنص من الورق إلى الشاشة، بل هو تحول جذري وجمالي معرفي أعاد تعريف الإبداع والتلقي والنقد معاً.</div></div>
+    <div class="conclusion-card"><div class="c-circle p">٢</div><div class="prose-text">إنّ الأدب التفاعلي الرقمي ليس قطيعة مع الأدب الورقي بقدر ما هو امتداد له في فضاء جديد يتيح إمكانات تعبيرية غير مسبوقة.</div></div>
+    <div class="conclusion-card"><div class="c-circle g">٣</div><div class="prose-text">تجربة النص التفاعلي الرقمي في الجزائر، رغم حداثتها والتحديات التي تعترضها، تمتلك مقومات التأصيل والاستمرار وتفتح آفاقاً للتفاعل بين المبدع والمتلقي.</div></div>
+    <div class="conclusion-card"><div class="c-circle c">٤</div><div class="prose-text">التجربة الجزائرية رغم كونها لا تزال في طور التشكل، إلا أنها نجحت في إنتاج نصوص شعرية وسردية ونقدية رقمية تستحق الدراسة والتوثيق.</div></div>
+
+    <div style="margin-top:2.5rem">
+      <div class="sec-chapter" style="margin-bottom:1rem">التوصيات</div>
+      <div class="grid-2">
+        <div class="rec-card"><div class="rec-icon-wrap c"><i class="ti ti-eye-off"></i></div><div><div class="rec-title">تجاوز النظرة المحتقرة</div><div class="rec-desc">ضرورة تجاوز النظرة المشككة للأدب الرقمي في الأوساط الأكاديمية والاعتراف به كشكل أدبي مشروع يستحق الدراسة والتدريس.</div></div></div>
+        <div class="rec-card"><div class="rec-icon-wrap p"><i class="ti ti-tool"></i></div><div><div class="rec-title">تطوير مناهج نقدية رقمية</div><div class="rec-desc">محاولة تطوير مناهج نقدية رقمية كالسيميائية التفاعلية تواكب طبيعة النصوص المتعددة الوسائط وتتجاوز أدوات النقد التقليدي.</div></div></div>
+        <div class="rec-card"><div class="rec-icon-wrap g"><i class="ti ti-database"></i></div><div><div class="rec-title">إنشاء أرشيف رقمي وطني</div><div class="rec-desc">السعي لإنشاء أرشيف رقمي وطني لرصد وحفظ الإبداعات الجزائرية الرقمية من الضياع وضمان استمرارية التراث الرقمي.</div></div></div>
+        <div class="rec-card"><div class="rec-icon-wrap c"><i class="ti ti-school"></i></div><div><div class="rec-title">دمج الثقافة الرقمية</div><div class="rec-desc">دمج الثقافة الرقمية في المناهج الجامعية لتخريج أجيال قادرة على التعامل مع هذه النصوص وإنتاجها ونقدها.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">تجربة النص التفاعلي الرقمي في الجزائر</div>
+    <div class="footer-line"></div>
+    <div class="footer-meta">
+      فطيمة فرحي &nbsp;|&nbsp; إشراف: أ. علي دغمان<br>
+      جامعة الوادي · كلية الآداب واللغات · مخبر التكامل المعرفي<br>
+      أطروحة دكتوراه — أدب جزائري حديث — 1446-1447 هـ / 2025-2026 م
+    </div>
+  </div>
+</footer>
+
+<script>
+function goTo(id, btn) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+const sections = ['intro','ch1','ch2','ch3','conclusion'];
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const idx = sections.indexOf(e.target.id);
+      document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+    }
+  });
+}, {threshold: 0.25});
+sections.forEach(id => { const el=document.getElementById(id); if(el) obs.observe(el); });
+</script>
+</body>
+</html>
